@@ -25,7 +25,7 @@ from django.urls import path
 
 
 urlpatterns = [
-    path('cms/', include('cmsPut.urls')),
+    path('cms/', include('cms.urls')),
     path('admin/', admin.site.urls),
-    path('', include('cmsPut.urls')),
+    path('', include('cms.urls')),
 ]

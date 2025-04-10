@@ -3,7 +3,7 @@ from django.views.decorators.csrf import csrf_exempt
 from .models import Contenido
 
 def favicon(request):
-    img = open('cmsPut/static/favicon.png', "rb")
+    img = open('cms/static/favicon.png', "rb")
     ans = img.read()
     img.close()
     return HttpResponse(ans, content_type="image/png")
