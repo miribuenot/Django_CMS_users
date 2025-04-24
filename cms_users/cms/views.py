@@ -1,30 +1,51 @@
 from django.http import HttpResponse, Http404
-from django.views.decorators.csrf import csrf_exempt
+from django.shortcuts import render
+from django.template import loader
 from .models import Contenido
 
+
 def favicon(request):
-    img = open('cms/static/favicon.png', "rb")
+    img = open('cms_put_post/static/favicon.png', "rb")
     ans = img.read()
     img.close()
     return HttpResponse(ans, content_type="image/png")
 
 
-@csrf_exempt
-def get_content(request, llave):
-    if request.method == "PUT":
-        valor = request.body.decode('utf-8')
+def manage_petition(request, llave):
+    if request.method == "POST":
+        return manage_post(request, llave)
+    elif request.method == "GET":
+        return manage_get(request, llave)
+    elif request.method == "PUT":
+        return manage_put(request, llave)
+    else:
+        return render(request, "cms/NotAllowed.html")
 
-        try:
-            obj = Contenido.objects.get(clave=llave)
-            obj.valor = valor
-            obj.save()
-        except Contenido.DoesNotExist:
-            Contenido.objects.create(clave=llave, valor=valor)
 
-        return HttpResponse("Operación completada")
+def manage_post(request, llave):
+    valor = request.POST['contenido']
+    add_contenido(request, llave, valor)
+    return manage_get(request, llave)
 
+
+def manage_get(request, llave):
     try:
-        respuesta = Contenido.objects.get(clave=llave).valor
+        body = Contenido.objects.get(clave=llave).valor
     except Contenido.DoesNotExist:
-        raise Http404("No existe contenido para la clave %s" % llave)
-    return HttpResponse(respuesta)
+        body = "No se ha encontrado el contenido"
+    return render(request, "cms/Page.html", {"body": body})
+
+
+def manage_put(request, llave):
+    valor = request.body.decode('utf-8')
+    add_contenido(request, llave, valor)
+    return manage_get(request, llave)
+
+
+def add_contenido(request, llave, valor):
+    try:
+        obj = Contenido.objects.get(clave=llave)
+        obj.valor = valor
+        obj.save()
+    except Contenido.DoesNotExist:
+        Contenido.objects.create(clave=llave, valor=valor)

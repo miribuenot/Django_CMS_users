@@ -4,6 +4,5 @@ from . import views
 
 urlpatterns = [
     path('favicon.ico', views.favicon),
-    path('<str:llave>', views.get_content),
+    path('<str:llave>', views.manage_petition),
 ]
-
