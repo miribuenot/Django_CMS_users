@@ -17,12 +17,15 @@ Including another URLconf
 
 
 from django.contrib import admin
+from django.contrib.auth.views import LogoutView
 from django.urls import include, path
-
+from django.contrib.auth import views as auth_views
 
 
 urlpatterns = [
-    path('cms/', include('cms.urls')),
+
     path('admin/', admin.site.urls),
+    path('logout/', LogoutView.as_view(), name='logout'),
+    path('cms/', include('cms.urls')),
     path('', include('cms.urls')),
 ]

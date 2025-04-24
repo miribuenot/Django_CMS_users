@@ -1,3 +1,4 @@
+from django.contrib.auth import authenticate
 from django.http import HttpResponse, Http404
 from django.shortcuts import render
 from django.template import loader
@@ -49,3 +50,9 @@ def add_contenido(request, llave, valor):
         obj.save()
     except Contenido.DoesNotExist:
         Contenido.objects.create(clave=llave, valor=valor)
+
+def index(request):
+    if request.method == "GET":
+        return render(request, "cms/Index.html")
+    else:
+        return render(request, "cms/NotAllowed.html")

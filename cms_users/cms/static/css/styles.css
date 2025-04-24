@@ -58,8 +58,24 @@ li {
     max-width: 400px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
 }
-a {
+a, .logout {
     color: #d63384;
     text-decoration: none;
     font-weight: bold;
+}
+
+form.logout {
+    background: rgba(255, 204, 255, 0); /* Fondo transparente */
+    padding: 0px; /* Sin relleno */
+    border-radius: 0px; /* Sin bordes redondeados */
+    display: inline-block; /* Para que esté en la misma línea */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2); /* Sombra */
+}
+
+form.logout button {
+    background: none; /* Eliminar el fondo */
+    border: none; /* Eliminar borde */
+    color: inherit; /* Heredar color del texto */
+    font: inherit; /* Heredar fuente del texto */
+    cursor: pointer; /* Mostrar el cursor tipo puntero */
 }
